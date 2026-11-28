@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-sage-50: #F7F9F7;
+  --color-sage-100: #E8F3EC;
+  --color-sage-200: #CCE3D4;
+  --color-sage-300: #A4CCB3;
+  --color-sage-400: #74B08B;
+  --color-sage-500: #4A7C59;
+  --color-sage-600: #3D674A;
+  --color-sage-700: #31533C;
+  --color-sage-800: #274230;
+  --color-sage-900: #1C3023;
+
+  --color-night-950: #0F171A;
+  --color-night-900: #142024;
+  --color-night-800: #1B2B30;
+  --color-night-700: #24383E;
+  --color-night-600: #324B52;
+}
+
+html,
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Gentle fade transition between tabs */
+.view-section {
+  animation: softFade 0.22s ease-out;
+}
+
+@keyframes softFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Guided Breathing Circle smooth scale */
+#breath-circle {
+  transition-property: transform, background-color, box-shadow;
+  transition-timing-function: ease-in-out;
+  will-change: transform;
+}
+
+/* Custom soothing range slider styling */
+input[type="range"].calm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].calm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #4A7C59;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+
+.dark input[type="range"].calm-slider::-webkit-slider-thumb {
+  background: #74B08B;
+  border-color: #142024;
+}
+
+/* Hide number spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* PWA mobile safe area helpers */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
