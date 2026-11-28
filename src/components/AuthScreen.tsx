@@ -97,6 +97,9 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
               type="button"
               onClick={() => {
                 setMode("login");
+                setName("");
+                setEmail("");
+                setPassword("");
                 setError("");
               }}
               className={`py-2.5 rounded-xl text-xs font-bold transition ${
@@ -111,6 +114,9 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
               type="button"
               onClick={() => {
                 setMode("register");
+                setName("");
+                setEmail("");
+                setPassword("");
                 setError("");
               }}
               className={`py-2.5 rounded-xl text-xs font-bold transition ${
@@ -123,7 +129,7 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-3.5">
+          <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3.5">
             {mode === "register" && (
               <div>
                 <label
@@ -138,8 +144,7 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                   required
                   minLength={2}
                   maxLength={60}
-                  autoComplete="name"
-                  placeholder="e.g. Anas"
+                  autoComplete="off"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-2xl bg-sage-50 dark:bg-night-900 border border-sage-200 dark:border-night-700 text-slate-800 dark:text-slate-100 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sage-500"
@@ -158,8 +163,7 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                 id="auth-email"
                 type="email"
                 required
-                autoComplete="email"
-                placeholder="you@example.com"
+                autoComplete="off"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-2xl bg-sage-50 dark:bg-night-900 border border-sage-200 dark:border-night-700 text-slate-800 dark:text-slate-100 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sage-500"
@@ -179,14 +183,7 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                   type={showPassword ? "text" : "password"}
                   required
                   minLength={6}
-                  autoComplete={
-                    mode === "register" ? "new-password" : "current-password"
-                  }
-                  placeholder={
-                    mode === "register"
-                      ? "At least 6 characters"
-                      : "Enter your password"
-                  }
+                  autoComplete="new-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full pl-3.5 pr-14 py-2.5 rounded-2xl bg-sage-50 dark:bg-night-900 border border-sage-200 dark:border-night-700 text-slate-800 dark:text-slate-100 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sage-500"
